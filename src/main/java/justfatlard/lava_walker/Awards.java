@@ -32,6 +32,16 @@ public final class Awards {
 
 	private static final Map<UUID, Walk> walks = new HashMap<>();
 
+	/** A walk is the walker's own: it ends when they leave. */
+	public static void forget(ServerPlayer player) {
+		walks.remove(player.getUUID());
+	}
+
+	/** Singleplayer opens each world on a fresh server in the same JVM. */
+	public static void forgetAll() {
+		walks.clear();
+	}
+
 	/** One more square of lava went solid under this player's boots. */
 	public static void stepped(ServerPlayer walker) {
 		long now = System.currentTimeMillis();
