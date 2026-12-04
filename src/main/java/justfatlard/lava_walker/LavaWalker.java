@@ -2,6 +2,8 @@ package justfatlard.lava_walker;
 
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -35,6 +37,9 @@ public class LavaWalker implements ModInitializer {
 		if (PandoricalApi.isAvailable()) {
 			PandoricalApi.content().registerModAssets(MOD_ID);
 		}
+
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Awards.forget(handler.getPlayer()));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Awards.forgetAll());
 
 		LOGGER.info("Lava Walker enchantment loaded");
 	}
