@@ -9,9 +9,13 @@ A Fabric mod that adds the **Lava Walker** enchantment.
 - Enchantment for boots, one level only
 - Converts lava source blocks to cobblestone when walking nearby
 - Small 2-block radius for balance
+- Only while you stand on something: a jump out over open lava is not caught
 - Cobblestone is permanent (unlike Frost Walker's ice)
+- A mob wearing the boots paves its own way the same
 - From the enchanting table, loot and librarian trades
 - Mutually exclusive with Frost Walker and Depth Strider
+
+Paving 24 squares in a row, with no pause over six seconds, earns the nether advancement **Walked It**.
 
 ## Getting One
 
