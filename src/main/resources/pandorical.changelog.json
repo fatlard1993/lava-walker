@@ -4,6 +4,10 @@
 		"Frost Walker's trick for lava, except the stone it leaves stays."
 	],
 	"versions": {
+		"2.0.9": [
+			"A lava crossing in progress is forgotten when the walker leaves, and everyone's when the server stops.",
+			"Describes itself in a player's words: a boots enchantment that walks you across lava."
+		],
 		"2.0.8": [
 			"Lava walker comes from the enchanting table too."
 		],
