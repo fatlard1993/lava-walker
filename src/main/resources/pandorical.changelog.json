@@ -4,6 +4,9 @@
 		"Frost Walker's trick for lava, except the stone it leaves stays."
 	],
 	"versions": {
+		"2.0.10": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"2.0.9": [
 			"A lava crossing in progress is forgotten when the walker leaves, and everyone's when the server stops.",
 			"Describes itself in a player's words: a boots enchantment that walks you across lava."
