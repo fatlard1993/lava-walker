@@ -4,6 +4,9 @@
 		"Frost Walker's trick for lava, except the stone it leaves stays."
 	],
 	"versions": {
+		"2.0.11": [
+			"The demo's guide is Strider as a strider, where npcd is installed."
+		],
 		"2.0.10": [
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
