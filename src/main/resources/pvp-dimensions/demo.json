@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Strider", "disguise": "minecraft:strider" },
     "name": "Lava Walker",
     "icon": "minecraft:diamond_boots",
     "about": [
