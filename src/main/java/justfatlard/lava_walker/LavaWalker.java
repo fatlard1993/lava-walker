@@ -8,12 +8,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -49,6 +52,8 @@ public class LavaWalker implements ModInitializer {
 	 */
 	public static void solidifyLava(LivingEntity entity, Level world, BlockPos pos) {
 		if (!entity.onGround()) return;
+		// As vanilla's Frost Walker: a mob only changes the world where mobs are allowed to grief it.
+		if (!mayChangeBlocks(entity, world)) return;
 
 		BlockState cobblestone = Blocks.COBBLESTONE.defaultBlockState();
 		int radius = 2;
@@ -81,5 +86,10 @@ public class LavaWalker implements ModInitializer {
 				}
 			}
 		}
+	}
+
+	/** Players and armour stands always; a mob only with the mob_griefing game rule on. */
+	public static boolean mayChangeBlocks(LivingEntity entity, Level world) {
+		return !(entity instanceof Mob) || (world instanceof ServerLevel level && level.getGameRules().get(GameRules.MOB_GRIEFING));
 	}
 }

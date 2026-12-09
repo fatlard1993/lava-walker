@@ -11,7 +11,7 @@ A Fabric mod that adds the **Lava Walker** enchantment.
 - Small 2-block radius for balance
 - Only while you stand on something: a jump out over open lava is not caught
 - Cobblestone is permanent (unlike Frost Walker's ice)
-- A mob wearing the boots paves its own way the same
+- A mob wearing the boots paves its own way the same, where the `mob_griefing` game rule lets mobs change the world, as Frost Walker does
 - From the enchanting table, loot and librarian trades
 - Mutually exclusive with Frost Walker and Depth Strider
 
