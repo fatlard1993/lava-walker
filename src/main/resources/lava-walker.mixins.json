@@ -4,7 +4,7 @@
 	"minVersion": "0.8",
 	"compatibilityLevel": "JAVA_25",
 	"injectors": { "defaultRequire": 1 },
-	"server": [
+	"mixins": [
 		"LivingEntityMixin"
 	]
 }
