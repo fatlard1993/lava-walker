@@ -4,7 +4,7 @@ Frost Walker's trick for lava, except the stone it leaves stays.
 
 ## Features
 
-**Lava Walker** works like Frost Walker, but for lava - walk across lava lakes by turning lava source blocks into cobblestone beneath your feet.
+**Lava Walker** works like Frost Walker, but for lava: walk across lava lakes by turning lava source blocks into cobblestone beneath your feet.
 
 - Enchantment for boots, one level only
 - Paves two blocks around you
