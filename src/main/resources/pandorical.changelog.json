@@ -9,9 +9,6 @@
 			"Lava walker works in singleplayer worlds and on lan, not only on a dedicated server.",
 			"A mob wearing lava walker boots only paves lava when the mob_griefing game rule is on, as with frost walker."
 		],
-		"2.0.12": [
-			"Runs on Minecraft 26.4."
-		],
 		"2.0.11": [
 			"Strider, a strider, meets you in its demo."
 		],
