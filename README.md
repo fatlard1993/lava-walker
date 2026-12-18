@@ -4,7 +4,7 @@
 
 Frost Walker's trick for lava, except the stone it leaves stays.
 
-![A winding cobblestone path paved out across a nether lava sea](img.png)
+![A winding cobblestone path paved out across a nether lava sea](screenshots/lava-path.jpg)
 
 ## Features
 
