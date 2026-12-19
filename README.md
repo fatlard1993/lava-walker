@@ -25,6 +25,10 @@ The enchanting table offers it on boots, among everything else it might offer, a
 
 So with [Village Quests](https://github.com/fatlard1993/village-quests) installed, a librarian who trusts you a great deal will sell the one book they do not put on the shelf, for 32 emeralds.
 
+## The floor is lava
+
+With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, any arena can turn on **The floor is lava** on the editor's Game tab: lava comes up through the ground a block at a time, low ground first, and whoever stays standing climbs or walks it. Everyone is set down in iron boots with Lava Walker unless the setting says otherwise, and how often it rises and how high it stops are settings of their own.
+
 ## For server owners
 
 ### Pandorical
