@@ -37,6 +37,25 @@ dependencies {
 		compileOnly files(villageQuestsJar)
 	}
 
+	// Optional: PvP Dimensions, for the floor-is-lava rule. Compile-only, never bundled; the rule
+	// loads through its entrypoint only where PvP Dimensions is installed.
+	def pvpProperties = file("../pvp-dimensions/gradle.properties")
+	if (pvpProperties.exists()) {
+		def pvpProps = new Properties().with {
+			pvpProperties.withInputStream { load(it) }
+			it
+		}
+		def pvpJar = file("../pvp-dimensions/build/libs/${pvpProps.getProperty('mod_id')}-${pvpProps.getProperty('mod_version')}.jar")
+		if (!pvpJar.exists()) {
+			throw new GradleException("pvp-dimensions ${pvpProps.getProperty('mod_version')} is not built. Run" +
+				" `mc-build pvp-dimensions` (or ./gradlew build in ../pvp-dimensions) first -" +
+				" this mod compiles against its API.")
+		}
+		compileOnly files(pvpJar)
+		gametestCompileOnly files(pvpJar)
+		gametestRuntimeOnly files(pvpJar)
+	}
+
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"

@@ -18,6 +18,9 @@
 	"entrypoints": {
 		"main": [
 			"justfatlard.lava_walker.LavaWalker"
+		],
+		"pvp-dimensions-rule": [
+			"justfatlard.lava_walker.integration.FloorIsLava"
 		]
 	},
 	"mixins": [
@@ -31,7 +34,8 @@
 		"pandorical": ">=15.0.0"
 	},
 	"suggests": {
-		"village-quests-justfatlard": "*"
+		"village-quests-justfatlard": "*",
+		"pvp-dimensions-justfatlard": "*"
 	},
 	"custom": {
 		"modmenu": {

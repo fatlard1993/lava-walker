@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.lava_walker.gametest.SmokeTest",
-			"justfatlard.lava_walker.gametest.MobsAskFirst"
+			"justfatlard.lava_walker.gametest.MobsAskFirst",
+			"justfatlard.lava_walker.gametest.FloorRises"
 		]
 	},
 	"depends": {
