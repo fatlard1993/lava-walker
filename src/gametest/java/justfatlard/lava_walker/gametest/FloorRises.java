@@ -84,6 +84,7 @@ public final class FloorRises implements FabricClientGameTest {
 		@Override public int secondsLeft() { return -1; }
 		@Override public void title(ServerPlayer player, String title, @Nullable String subtitle) {}
 		@Override public void keep(net.minecraft.world.entity.Entity mob) {}
+		@Override public void watch(net.minecraft.server.level.ServerPlayer player) {}
 		@Override public @Nullable BlockPos placed(String name) { return null; }
 		@Override public void release(String name) {}
 		@Override public void tell(String words) {}
