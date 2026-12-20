@@ -1,6 +1,6 @@
 # The floor is lava
 
-With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, any arena can turn on **The floor is lava** on the editor's Game tab: lava comes up through the ground a block at a time, low ground first, and whoever stays standing climbs or walks it.
+[PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) has a rule of its own, **The floor is lava**, on the editor's Game tab: lava comes up through the ground a block at a time, low ground first, and whoever stays standing climbs it. Put boots with Lava Walker in the starting kit, and they can walk it too.
 
 ![A player in iron boots standing on a cobblestone path they laid across a lake of lava that has come up over the low ground, grassy hills and burning grass behind, the arena's timer bar along the top](../screenshots/floor_is_lava.jpg)
 
@@ -14,7 +14,7 @@ How high it has come is kept with the arena, so a server restart picks up where 
 
 ## Walking it
 
-Everyone is set down in iron boots with Lava Walker, unless the setting is off. Boots the kit put on you, or your own, go into your pack in their place; boots that already have Lava Walker stay on. Lava Walker turns the lava under you to cobblestone as you walk, for good, so the way across is a path you lay yourself, and anyone can follow it. Like any Lava Walker crossing, it only paves while you stand on something: a jump out over open lava is not caught.
+With a pair in the arena's starting kit, or in a loadout, everyone is set down wearing them. Lava Walker turns the lava under you to cobblestone as you walk, for good, so the way across is a path you lay yourself, and anyone can follow it. Like any Lava Walker crossing, it only paves while you stand on something: a jump out over open lava is not caught.
 
 ## Settings
 
@@ -24,6 +24,6 @@ On the Game tab of the arena editor:
 |---|---|---|
 | Lava rises every | How long the lava keeps still before it comes up another block, from 10 to 120 seconds. | 30 seconds |
 | Lava stops | How many blocks above the middle of the ground the lava stops at, from 4 to 64. | 24 blocks up |
-| Lava Walker boots | Whether everyone is set down in iron boots with Lava Walker, any other boots put in their pack. | On |
+A preset made while the floor is lava was Lava Walker's still turns it on and keeps its settings, and unless its boots were off, it has iron boots with Lava Walker on the feet of its starting kit and every loadout.
 
-It is a rule, not a game of its own: it runs beside whatever the arena is played for, its own goal or another mod's game.
+It is a rule, not a game: it runs beside whatever the arena is played for, its own goal or another mod's game.

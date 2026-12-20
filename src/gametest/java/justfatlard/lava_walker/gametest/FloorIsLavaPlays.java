@@ -8,7 +8,6 @@ import justfatlard.pandorical.gametest.Pictures;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.pvp_dimensions.arena.Arena;
 import justfatlard.pvp_dimensions.arena.Arenas;
-import justfatlard.pvp_dimensions.preset.Kit;
 import justfatlard.pvp_dimensions.preset.Preset;
 import justfatlard.pvp_dimensions.world.Footprint;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -34,14 +33,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * The floor is lava, played: an arena started with the rule on, everyone set down in Lava Walker
- * boots, the lava coming up through the ground layer by layer, and a player walking out over it on
+ * The floor is lava, played: an arena from a preset saved while the rule was this mod's, read now
+ * as PvP Dimensions' rule with Lava Walker boots in its kit, everyone set down in them, the lava coming up through the ground layer by layer, and a player walking out over it on
  * the cobblestone the boots lay. With {@code -Ppictures} it photographs the round for the docs.
  */
 public final class FloorIsLavaPlays implements FabricClientGameTest {
-	private static final String RULE = "lava-walker:floor_is_lava";
-	private static final String LAYER = "lava-walker:layer";
-	private static final String WAITED = "lava-walker:waited";
+	private static final String RULE = "pvp-dimensions-justfatlard:floor_is_lava";
+	private static final String LAYER = "pvp-dimensions-justfatlard:lava_layer";
+	private static final String WAITED = "pvp-dimensions-justfatlard:lava_waited";
 	/** As long as the setting allows between rises, so none comes while the test walks; the test hurries the ones it wants. */
 	private static final int EVERY = 120;
 	/** How far over the lava the walk goes: far enough for a path behind the walker. */
@@ -58,14 +57,15 @@ public final class FloorIsLavaPlays implements FabricClientGameTest {
 			connection.waitForChunksRender();
 
 			server.runOnServer(s -> {
-				Preset preset = new Preset();
+				// A preset as it was saved while the rule was this mod's: read now, it names PvP Dimensions'
+				// rule, and its boots are on the feet of the starter kit, in place of the leather pair.
+				Preset preset = justfatlard.pvp_dimensions.preset.Presets.read(com.google.gson.JsonParser.parseString(
+					"{\"name\":\"The floor is lava\",\"rules\":[\"lava-walker:floor_is_lava\"],\"settings\":{\"lava-walker:rise_every\":\""
+						+ EVERY + "\",\"lava-walker:boots\":\"true\"}}").getAsJsonObject());
+				check(preset.rules.equals(List.of(RULE)), "an old lava preset reads as " + preset.rules);
+				check(String.valueOf(EVERY).equals(preset.settings.get("pvp-dimensions-justfatlard:rise_every")), "an old lava preset's settings read as " + preset.settings);
 				preset.waitingRoom = false;
 				preset.pvp = false;
-				preset.name = "The floor is lava";
-				// The starting kit as a new preset has it, leather boots and all: the rule's own go on in their place.
-				preset.entryKit = Kit.starter();
-				preset.rules.add(RULE);
-				preset.settings.put("lava-walker:rise_every", String.valueOf(EVERY));
 				Arenas.Pending pending = Arenas.start(s, connection.getServerPlayer(), "floor-is-lava-test", preset,
 					new Arenas.Start(Arenas.Invite.NOBODY, List.of(), false, true), complaint -> {
 						throw new AssertionError("the arena would not start: " + complaint);
@@ -83,8 +83,6 @@ public final class FloorIsLavaPlays implements FabricClientGameTest {
 				var enchantment = player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(LavaWalker.LAVA_WALKER);
 				check(boots.is(Items.IRON_BOOTS) && EnchantmentHelper.getItemEnchantmentLevel(enchantment, boots) == 1,
 					"the player was not set down in Lava Walker boots: " + boots);
-				check(player.getInventory().contains(stack -> stack.is(Items.LEATHER_BOOTS)),
-					"the kit's leather boots were taken off and not kept");
 				check(arena.gameData.getIntOr(LAYER, 0) < arena.surfaceY, "the lava began at or above the ground: " + arena.gameData);
 				return arena.surfaceY;
 			});

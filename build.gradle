@@ -32,7 +32,7 @@ dependencies {
 		if (!villageQuestsJar.exists()) {
 			throw new GradleException("village-quests ${villageQuestsVersion} is not built. Run" +
 				" `mc-build village-quests` (or ./gradlew build in ../village-quests) first -" +
-				" this mod compiles against its API.")
+				" this mod's tests play in its arenas.")
 		}
 		compileOnly files(villageQuestsJar)
 	}
@@ -49,9 +49,8 @@ dependencies {
 		if (!pvpJar.exists()) {
 			throw new GradleException("pvp-dimensions ${pvpProps.getProperty('mod_version')} is not built. Run" +
 				" `mc-build pvp-dimensions` (or ./gradlew build in ../pvp-dimensions) first -" +
-				" this mod compiles against its API.")
+				" this mod's tests play in its arenas.")
 		}
-		compileOnly files(pvpJar)
 		gametestCompileOnly files(pvpJar)
 		gametestRuntimeOnly files(pvpJar)
 	}

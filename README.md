@@ -27,7 +27,7 @@ So with [Village Quests](https://github.com/fatlard1993/village-quests) installe
 
 ## The floor is lava
 
-With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, any arena can turn on **The floor is lava**: lava comes up through the ground a block at a time, and everyone, set down in Lava Walker boots, climbs or walks it. How it rises, and its settings, are on [its own page](docs/floor-is-lava.md).
+[PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) has a rule of its own, **The floor is lava**: lava comes up through the ground a block at a time. Put boots with Lava Walker in the arena's starting kit, and everyone can walk the lava rather than only climb it. How it plays is on [its own page](docs/floor-is-lava.md).
 
 ## For server owners
 
