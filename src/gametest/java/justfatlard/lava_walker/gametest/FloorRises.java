@@ -78,6 +78,14 @@ public final class FloorRises implements FabricClientGameTest {
 		@Override public BlockPos at(int east, int y, int south) { return new BlockPos(corner.getX() + east, y, corner.getZ() + south); }
 		@Override public int width() { return WIDTH; }
 		@Override public int team(ServerPlayer player) { return -1; }
+		@Override public int teams() { return 0; }
+		@Override public String teamName(int team) { return "Team " + (team + 1); }
+		@Override public BlockPos start(int team) { return center(); }
+		@Override public int secondsLeft() { return -1; }
+		@Override public void title(ServerPlayer player, String title, @Nullable String subtitle) {}
+		@Override public void keep(net.minecraft.world.entity.Entity mob) {}
+		@Override public @Nullable BlockPos placed(String name) { return null; }
+		@Override public void release(String name) {}
 		@Override public void tell(String words) {}
 		@Override public boolean toggle(Setting.Toggle setting) { return false; }
 		@Override public String choice(Setting.Choice setting) { return setting.byDefault(); }
