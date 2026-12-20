@@ -11,8 +11,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -66,11 +68,16 @@ public final class FloorIsLava implements ArenaRule {
 
 	@Override
 	public void joined(GameRun run, ServerPlayer player) {
-		if (!run.toggle(BOOTS) || !player.getItemBySlot(EquipmentSlot.FEET).isEmpty()) return;
+		if (!run.toggle(BOOTS)) return;
+		var enchantment = player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(LavaWalker.LAVA_WALKER);
+		if (enchantment.isEmpty()) return;
+		ItemStack worn = player.getItemBySlot(EquipmentSlot.FEET);
+		if (EnchantmentHelper.getItemEnchantmentLevel(enchantment.get(), worn) > 0) return;
 		ItemStack boots = new ItemStack(Items.IRON_BOOTS);
-		player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(LavaWalker.LAVA_WALKER)
-			.ifPresent(enchantment -> boots.enchant(enchantment, 1));
+		boots.enchant(enchantment.get(), 1);
 		player.setItemSlot(EquipmentSlot.FEET, boots);
+		// Whatever was on their feet, a kit's or their own, goes into the pack, not away.
+		if (!worn.isEmpty()) player.getInventory().placeItemBackInInventory(worn, Prediction.SERVER_ONLY);
 	}
 
 	@Override

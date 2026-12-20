@@ -14,7 +14,7 @@ How high it has come is kept with the arena, so a server restart picks up where 
 
 ## Walking it
 
-Everyone is set down in iron boots with Lava Walker, unless the setting is off or the arena's kit already put boots on them. A new preset's starting kit has leather boots in it, so take them out of the kit for the rule to hand out its own. Lava Walker turns the lava under you to cobblestone as you walk, for good, so the way across is a path you lay yourself, and anyone can follow it. Like any Lava Walker crossing, it only paves while you stand on something: a jump out over open lava is not caught.
+Everyone is set down in iron boots with Lava Walker, unless the setting is off. Boots the kit put on you, or your own, go into your pack in their place; boots that already have Lava Walker stay on. Lava Walker turns the lava under you to cobblestone as you walk, for good, so the way across is a path you lay yourself, and anyone can follow it. Like any Lava Walker crossing, it only paves while you stand on something: a jump out over open lava is not caught.
 
 ## Settings
 
@@ -24,6 +24,6 @@ On the Game tab of the arena editor:
 |---|---|---|
 | Lava rises every | How long the lava keeps still before it comes up another block, from 10 to 120 seconds. | 30 seconds |
 | Lava stops | How many blocks above the middle of the ground the lava stops at, from 4 to 64. | 24 blocks up |
-| Lava Walker boots | Whether everyone is set down in iron boots with Lava Walker, where their feet are bare. | On |
+| Lava Walker boots | Whether everyone is set down in iron boots with Lava Walker, any other boots put in their pack. | On |
 
 It is a rule, not a game of its own: it runs beside whatever the arena is played for, its own goal or another mod's game.

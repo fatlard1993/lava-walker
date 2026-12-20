@@ -62,8 +62,8 @@ public final class FloorIsLavaPlays implements FabricClientGameTest {
 				preset.waitingRoom = false;
 				preset.pvp = false;
 				preset.name = "The floor is lava";
-				// The starting kit's leather boots would keep the rule's off: everything else in it, bare feet.
-				preset.entryKit = Kit.dressed(Kit.starter().stacks().stream().filter(stack -> !stack.is(Items.LEATHER_BOOTS)).toList());
+				// The starting kit as a new preset has it, leather boots and all: the rule's own go on in their place.
+				preset.entryKit = Kit.starter();
 				preset.rules.add(RULE);
 				preset.settings.put("lava-walker:rise_every", String.valueOf(EVERY));
 				Arenas.Pending pending = Arenas.start(s, connection.getServerPlayer(), "floor-is-lava-test", preset,
@@ -83,6 +83,8 @@ public final class FloorIsLavaPlays implements FabricClientGameTest {
 				var enchantment = player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(LavaWalker.LAVA_WALKER);
 				check(boots.is(Items.IRON_BOOTS) && EnchantmentHelper.getItemEnchantmentLevel(enchantment, boots) == 1,
 					"the player was not set down in Lava Walker boots: " + boots);
+				check(player.getInventory().contains(stack -> stack.is(Items.LEATHER_BOOTS)),
+					"the kit's leather boots were taken off and not kept");
 				check(arena.gameData.getIntOr(LAYER, 0) < arena.surfaceY, "the lava began at or above the ground: " + arena.gameData);
 				return arena.surfaceY;
 			});
