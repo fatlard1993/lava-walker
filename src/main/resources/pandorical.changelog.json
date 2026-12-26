@@ -5,6 +5,9 @@
 	],
 	"group": "Tools and gear",
 	"versions": {
+		"2.1.2": [
+			"A librarian tells you what the lava walker book does before you buy it."
+		],
 		"2.1.1": [
 			"The floor is lava puts everyone in its Lava Walker boots even when the kit dressed them in others, which go into their pack.",
 			"The floor is lava is PvP Dimensions' own rule now, walked in Lava Walker boots from the arena's starting kit."
