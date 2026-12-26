@@ -41,28 +41,28 @@ public final class BookOfferDialogue {
 		DialogueRegistry.registerProfessionDialogue("librarian", (villager, player, reputation) ->
 			List.of(new DialogueRegistry.DialogueOption(
 				OPTION_ID,
-				Component.literal("Do you have anything you would not sell to just anyone?"),
+				Component.literal("Do you have any special books?"),
 				MIN_REPUTATION, Integer.MAX_VALUE)));
 
 		// The question shows the book; the emeralds move only on the button
 		// that spends them. The old handler charged on the question itself.
 		DialogueRegistry.registerRichDialogueHandler(OPTION_ID, (villager, player, optionId) ->
-			DialogueRegistry.Reply.of("I have one book I do not put on the shelf. " + PRICE
-					+ " emeralds, and I will want to know what you do with it.")
-				.option("*pay the " + PRICE + " emeralds*", BookOfferDialogue::sell)
-				.walkAway("Keep it shelved for now."));
+			DialogueRegistry.Reply.of("I've got a Lava Walker book. Put it on your boots and you can walk on lava. It costs " + PRICE
+					+ " emeralds. Would you like it?")
+				.option("Pay " + PRICE + " emeralds", BookOfferDialogue::sell)
+				.walkAway("Not today, thank you."));
 	}
 
 	private static DialogueRegistry.Reply sell(net.minecraft.world.entity.npc.villager.Villager villager,
 			ServerPlayer player, String optionId) {
 		if (countEmeralds(player) < PRICE) {
-			return DialogueRegistry.Reply.of("That is not " + PRICE + " emeralds. The book has waited years. It will wait for you.")
-				.walkAway("*count your pockets*");
+			return DialogueRegistry.Reply.of("You don't have enough. It costs " + PRICE + " emeralds. Come back when you have them.")
+				.walkAway("I'll come back.");
 		}
 
 		ItemStack book = enchantedBook(player);
 		if (book == null) {
-			return DialogueRegistry.Reply.of("...I had it here somewhere. Come back.")
+			return DialogueRegistry.Reply.of("I'm sorry, I can't find the book. Please try again later.")
 				.walkAway("I'll come back.");
 		}
 
@@ -72,9 +72,8 @@ public final class BookOfferDialogue {
 		}
 
 		return DialogueRegistry.Reply.of(
-			"It is for boots, and it does what you would think, and I would not test it over anything deep. "
-			+ "A table might give you one someday. This one is today.")
-			.walkAway("Over nothing deep. Understood.");
+			"Here you are! Put it on your boots with an anvil. Please be careful, and try it somewhere shallow first.")
+			.walkAway("I'll be careful.");
 	}
 
 	/** Null when the enchantment is not in this world's registry, rather than a crash. */
